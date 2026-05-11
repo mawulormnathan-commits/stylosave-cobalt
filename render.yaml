@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: stylosave-cobalt
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: API_URL
+        value: https://stylosave-cobalt.onrender.com/
+      - key: API_PORT
+        value: "9000"
+      - key: API_AUTH_REQUIRED
+        value: "0"
+      - key: CORS_WILDCARD
+        value: "1"
+      - key: DURATION_LIMIT
+        value: "10800"
